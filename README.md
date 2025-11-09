@@ -1,8 +1,3 @@
-Perfect 👏 Here’s your **final complete `README.md`** — designed to be **end-to-end**, starting from prerequisites all the way to running the pipeline and verifying the deployed resources.
-
-It’s formatted cleanly for direct use — you can just copy-paste this file into your repo.
-
----
 
 ````markdown
 # 🌩️ Azure Bicep + Azure DevOps POC
