@@ -1,0 +1,14 @@
+{
+  "storageAccountName": {
+    "value": "dineshstoragepoc"
+  },
+  "adminUsername": {
+    "value": "azureuser"
+  },
+  "adminPassword": {
+    "value": "Azureuser@password123"
+  },
+  "vmName": {
+    "value": "dineshbicepvm"
+  }
+}

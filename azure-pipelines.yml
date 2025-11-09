@@ -1,0 +1,27 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  azureServiceConnection: 'AzureSP-Bicep'
+  resourceGroupName: 'rg-bicep-poc'
+  location: 'eastus'
+
+steps:
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: '$(azureServiceConnection)'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      echo "Creating Resource Group..."
+      az group create --name $resourceGroupName --location $location
+
+      echo "Deploying VM and Storage Account..."
+      az deployment group create \
+        --resource-group $resourceGroupName \
+        --template-file main.bicep \
+        --parameters @parameters.json
+  displayName: 'Deploy Bicep Template'
